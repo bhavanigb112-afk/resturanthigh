@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velora — Fine Dining Experience</title>
+  <meta name="description" content="Velora Restaurant — Where culinary artistry meets timeless elegance. Reserve your table today.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- Page Transition -->
+  <div class="page-transition"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ NAVIGATION ══════════════════════════════════════════ -->
+  <nav>
+    <a href="#" class="nav-logo" data-page="home">
+      <div>
+        Velora
+        <span>Fine Dining</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="active">Home</a></li>
+      <li><a href="#" data-page="shop">Menu</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="cart-btn" onclick="openCart()">
+        <i class="fas fa-shopping-bag"></i>
+        Cart <span class="cart-count">0</span>
+      </button>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+       HOME PAGE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="page active" id="home">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-image-overlay"></div>
+      <div class="hero-ornament"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Est. 2008 &nbsp;·&nbsp; Fine Dining</p>
+        <h1 class="hero-title">
+          Where Flavour<br>
+          Becomes <em>Art</em>
+        </h1>
+        <p class="hero-tagline">An intimate journey through India's taste, texture and tradition.</p>
+        <div class="hero-divider">
+          <span class="hero-divider-line"></span>
+          <i class="fas fa-leaf hero-divider-icon"></i>
+          <span class="hero-divider-line"></span>
+        </div>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary" data-page="shop"><span>Order Now</span></a>
+          <a href="#" class="btn-outline" data-page="about">Our Story</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </section>
+
+    <!-- Social Media Bar -->
+    <div class="social-bar">
+      <span class="social-bar-label">Follow Our Journey</span>
+      <div class="social-bar-links">
+        <a href="https://instagram.com" target="_blank" class="social-pill instagram">
+          <i class="fab fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="social-pill twitter">
+          <i class="fab fa-twitter"></i>
+          <span>Twitter</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="social-pill facebook">
+          <i class="fab fa-facebook-f"></i>
+          <span>Facebook</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features-section">
+      <div class="section-header">
+        <span class="section-eyebrow">The Velora Experience</span>
+        <h2 class="section-title">A Cut <em>Above</em></h2>
+        <div class="section-rule"><span></span><i class="fas fa-star"></i><span></span></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal delay-1">
+          <div class="feature-icon"><i class="fas fa-fire"></i></div>
+          <h3>Live Tandoor Kitchen</h3>
+          <p>Our open kitchen lets you watch master chefs craft each dish in our heritage clay tandoor, turning dinner into pure theatre.</p>
+        </div>
+        <div class="feature-card reveal delay-2">
+          <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+          <h3>Farm to Thali</h3>
+          <p>Every spice, every vegetable is sourced from trusted Indian farmers and artisan producers who share our uncompromising standards.</p>
+        </div>
+        <div class="feature-card reveal delay-3">
+          <div class="feature-icon"><i class="fas fa-wine-glass"></i></div>
+          <h3>Curated Beverage List</h3>
+          <p>Our sommelier has assembled a collection spanning rare Indian wines, craft sherbet pairings and hand-selected single malts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="featured-section">
+      <div class="section-header">
+        <span class="section-eyebrow">On the Menu</span>
+        <h2 class="section-title">Signature <em>Creations</em></h2>
+        <p class="section-subtitle">Timeless Indian recipes reimagined with modern technique and the finest seasonal produce.</p>
+        <div class="section-rule"><span></span><i class="fas fa-utensils"></i><span></span></div>
+      </div>
+      <div class="dishes-grid" id="featuredDishes"></div>
+      <div style="text-align:center;margin-top:60px">
+        <a href="#" class="btn-primary" data-page="shop"><span>View Full Menu</span></a>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+      <h2>Ready to <em style="color:var(--gold);font-style:italic">Experience</em> Velora?</h2>
+      <p>Join us for an unforgettable evening. Walk-ins welcome, reservations recommended.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-primary" data-page="shop"><span><i class="fas fa-concierge-bell"></i> &nbsp;Order Now</span></a>
+        <a href="#" class="btn-outline" data-page="contact">Make a Reservation</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" data-page="home">Velora <span>Fine Dining</span></a>
+            <p>An intimate restaurant dedicated to the art of Indian flavour, with a passion for exceptional produce and warm, unhurried hospitality.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com" target="_blank" class="social-link social-link--instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+                <span class="social-link-name">Instagram</span>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="social-link social-link--twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+                <span class="social-link-name">Twitter</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" class="social-link social-link--facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span class="social-link-name">Facebook</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="#" data-page="home">Home</a></li>
+              <li><a href="#" data-page="shop">Menu</a></li>
+              <li><a href="#" data-page="about">About Us</a></li>
+              <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hours</h4>
+            <ul>
+              <li><a href="#">Mon – Thu: 12pm – 10pm</a></li>
+              <li><a href="#">Fri – Sat: 12pm – 11pm</a></li>
+              <li><a href="#">Sunday: 12pm – 9pm</a></li>
+              <li><a href="#">Lunch: 12pm – 3:30pm</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#">14 Vittal Mallya Road, Bengaluru</a></li>
+              <li><a href="#">+91 80 4112 0958</a></li>
+              <li><a href="#">hello@veloradining.com</a></li>
+              <li><a href="#">Private events enquiries</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Velora Restaurant. All rights reserved.</p>
+          <p>Crafted with passion &amp; finest Indian ingredients</p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /home -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       SHOP / MENU PAGE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="page" id="shop">
+
+    <div class="shop-hero">
+      <span class="section-eyebrow">Our Menu</span>
+      <h1 class="section-title">The Full <em>Menu</em></h1>
+      <p class="section-subtitle">Every dish tells a story — browse our full selection and add your favourites to begin your order.</p>
+      <div class="section-rule"><span></span><i class="fas fa-utensils"></i><span></span></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="starters">Starters</button>
+      <button class="filter-btn" data-filter="mains">Mains</button>
+      <button class="filter-btn" data-filter="desserts">Desserts</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-section">
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+
+    <!-- Order Now CTA -->
+    <div style="text-align:center;padding:0 60px 80px">
+      <p style="color:var(--text-muted);margin-bottom:24px;font-size:1.05rem">Ready to place your order?</p>
+      <button class="btn-primary" onclick="openOrderModal()"><span><i class="fas fa-concierge-bell"></i> &nbsp;Order Now</span></button>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" data-page="home">Velora <span>Fine Dining</span></a>
+            <p>An intimate restaurant dedicated to the art of Indian flavour and exceptional produce.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com" target="_blank" class="social-link social-link--instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+                <span class="social-link-name">Instagram</span>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="social-link social-link--twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+                <span class="social-link-name">Twitter</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" class="social-link social-link--facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span class="social-link-name">Facebook</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="#" data-page="home">Home</a></li>
+              <li><a href="#" data-page="shop">Menu</a></li>
+              <li><a href="#" data-page="about">About</a></li>
+              <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hours</h4>
+            <ul>
+              <li><a href="#">Mon–Thu: 12–10pm</a></li>
+              <li><a href="#">Fri–Sat: 12–11pm</a></li>
+              <li><a href="#">Sunday: 12–9pm</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#">14 Vittal Mallya Road, Bengaluru</a></li>
+              <li><a href="#">+91 80 4112 0958</a></li>
+              <li><a href="#">hello@veloradining.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Velora Restaurant. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /shop -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       ABOUT PAGE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="page" id="about">
+
+    <section class="about-hero">
+      <div class="about-hero-inner">
+        <div class="about-image-stack reveal-left">
+          <img class="about-img-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant interior">
+          <img class="about-img-accent" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80" alt="Chef at work">
+          <div class="about-badge">
+            <span>17</span>
+            <span>Years</span>
+          </div>
+        </div>
+        <div class="about-text reveal-right">
+          <div class="section-header">
+            <span class="section-eyebrow">Our Story</span>
+            <h1 class="section-title">Crafted with <em>Purpose</em></h1>
+            <div class="section-rule"><span></span><i class="fas fa-leaf"></i><span></span></div>
+          </div>
+          <p class="about-body">Velora was born from a simple conviction: that extraordinary Indian food demands extraordinary care. Since opening our doors in 2008, we have been quietly earning the trust of diners who seek more than a meal — they seek a memory.</p>
+          <p class="about-body">Our head chef, Arjun Mehta, trained under celebrated kitchens across India and Paris before returning to bring that learning home to Bengaluru. Every plate at Velora reflects over two decades of obsession with technique, provenance and flavour.</p>
+          <div class="about-stats">
+            <div class="stat reveal delay-1">
+              <span class="stat-num">12+</span>
+              <span class="stat-label">Awards</span>
+            </div>
+            <div class="stat reveal delay-2">
+              <span class="stat-num">98%</span>
+              <span class="stat-label">Happy Guests</span>
+            </div>
+            <div class="stat reveal delay-3">
+              <span class="stat-num">6</span>
+              <span class="stat-label">Head Chefs</span>
+            </div>
+          </div>
+          <a href="#" class="btn-primary" data-page="shop"><span>Explore Menu</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section">
+      <div class="section-header">
+        <span class="section-eyebrow">The Team</span>
+        <h2 class="section-title">The <em>Artisans</em></h2>
+        <p class="section-subtitle">Behind every extraordinary dish is an extraordinary person.</p>
+        <div class="section-rule"><span></span><i class="fas fa-star"></i><span></span></div>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal delay-1">
+          <div class="team-photo-wrap">
+            <img class="team-photo" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80" alt="Arjun Mehta">
+          </div>
+          <h3 class="team-name">Arjun Mehta</h3>
+          <p class="team-role">Head Chef & Founder</p>
+        </div>
+        <div class="team-card reveal delay-2">
+          <div class="team-photo-wrap">
+            <img class="team-photo" src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400&q=80" alt="Priya Nair">
+          </div>
+          <h3 class="team-name">Priya Nair</h3>
+          <p class="team-role">Pastry Chef</p>
+        </div>
+        <div class="team-card reveal delay-3">
+          <div class="team-photo-wrap">
+            <img class="team-photo" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" alt="Ravi Sharma">
+          </div>
+          <h3 class="team-name">Ravi Sharma</h3>
+          <p class="team-role">Head Sommelier</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="values-section">
+      <div class="section-header">
+        <span class="section-eyebrow">What We Believe</span>
+        <h2 class="section-title">Our <em>Values</em></h2>
+        <div class="section-rule"><span></span><i class="fas fa-heart"></i><span></span></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-item reveal delay-1">
+          <div class="value-num">01</div>
+          <div class="value-text">
+            <h3>Honest Ingredients</h3>
+            <p>We never compromise on what goes on your plate. Every supplier is visited, vetted and valued as a partner, not a vendor.</p>
+          </div>
+        </div>
+        <div class="value-item reveal delay-2">
+          <div class="value-num">02</div>
+          <div class="value-text">
+            <h3>Unhurried Hospitality</h3>
+            <p>Dinner at Velora is never rushed. Our team is trained to read the room — present when needed, invisible when not.</p>
+          </div>
+        </div>
+        <div class="value-item reveal delay-3">
+          <div class="value-num">03</div>
+          <div class="value-text">
+            <h3>Seasonal Integrity</h3>
+            <p>We change our menu with the seasons, not trends. If raw mangoes aren't at their peak, they aren't on the menu. Simple.</p>
+          </div>
+        </div>
+        <div class="value-item reveal delay-4">
+          <div class="value-num">04</div>
+          <div class="value-text">
+            <h3>Sustainable Practice</h3>
+            <p>Zero food waste, composting, renewable energy and recyclable packaging across all our operations. The earth feeds us — we respect it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" data-page="home">Velora <span>Fine Dining</span></a>
+            <p>Dedicated to the art of Indian flavour and exceptional produce since 2008.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com" target="_blank" class="social-link social-link--instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+                <span class="social-link-name">Instagram</span>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="social-link social-link--twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+                <span class="social-link-name">Twitter</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" class="social-link social-link--facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span class="social-link-name">Facebook</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="#" data-page="home">Home</a></li>
+              <li><a href="#" data-page="shop">Menu</a></li>
+              <li><a href="#" data-page="about">About</a></li>
+              <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col"><h4>Hours</h4><ul><li><a href="#">Mon–Thu: 12–10pm</a></li><li><a href="#">Fri–Sat: 12–11pm</a></li><li><a href="#">Sunday: 12–9pm</a></li></ul></div>
+          <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">14 Vittal Mallya Road, Bengaluru</a></li><li><a href="#">+91 80 4112 0958</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 Velora Restaurant. All rights reserved.</p></div>
+      </div>
+    </footer>
+
+  </div><!-- /about -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       CONTACT PAGE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="page" id="contact">
+
+    <section class="contact-page">
+      <div class="contact-inner">
+
+        <!-- Info Column -->
+        <div class="contact-info">
+          <div class="section-header">
+            <span class="section-eyebrow">Get in Touch</span>
+            <h1 class="section-title">We'd love to <em>hear</em> from you</h1>
+            <div class="section-rule"><span></span><i class="fas fa-envelope"></i><span></span></div>
+          </div>
+
+          <div class="contact-detail reveal delay-1">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p>14 Vittal Mallya Road<br>Bengaluru, Karnataka 560 001</p>
+            </div>
+          </div>
+          <div class="contact-detail reveal delay-2">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 80 4112 0958<br>Reservations: +91 80 4112 0959</p>
+            </div>
+          </div>
+          <div class="contact-detail reveal delay-3">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@veloradining.com<br>events@veloradining.com</p>
+            </div>
+          </div>
+
+          <!-- Social Media on Contact Page -->
+          <div class="contact-social reveal delay-4">
+            <h4>Follow Us</h4>
+            <div class="contact-social-links">
+              <a href="https://instagram.com" target="_blank" class="contact-social-btn contact-social-btn--instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="contact-social-btn contact-social-btn--twitter">
+                <i class="fab fa-twitter"></i>
+                <span>Twitter</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" class="contact-social-btn contact-social-btn--facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+              </a>
+            </div>
+          </div>
+
+          <table class="hours-table reveal delay-5">
+            <tr class="today"><td>Monday</td><td>12:00pm – 10:00pm</td></tr>
+            <tr><td>Tuesday</td><td>12:00pm – 10:00pm</td></tr>
+            <tr><td>Wednesday</td><td>12:00pm – 10:00pm</td></tr>
+            <tr><td>Thursday</td><td>12:00pm – 10:00pm</td></tr>
+            <tr><td>Friday</td><td>12:00pm – 11:00pm</td></tr>
+            <tr><td>Saturday</td><td>12:00pm – 11:00pm</td></tr>
+            <tr><td>Sunday</td><td>12:00pm – 9:00pm</td></tr>
+          </table>
+        </div>
+
+        <!-- Form Column -->
+        <div class="contact-form-wrap reveal-right">
+          <h2>Send Us a Message</h2>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Arjun" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Mehta" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="hello@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone (optional)</label>
+              <input type="tel" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select required>
+                <option value="">Select a subject...</option>
+                <option>Table Reservation</option>
+                <option>Private Event Enquiry</option>
+                <option>Feedback</option>
+                <option>Press & Media</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Tell us how we can help..." required style="resize:vertical"></textarea>
+            </div>
+            <button type="submit" class="btn-primary submit-btn"><span>Send Message &nbsp;<i class="fas fa-paper-plane"></i></span></button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. Our team will respond within 24 hours.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <div class="map-inner">
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt"></i>
+          <p>14 Vittal Mallya Road, Bengaluru, Karnataka 560 001</p>
+          <a href="https://maps.google.com" target="_blank" class="btn-outline" style="margin-top:10px">Open in Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="nav-logo" data-page="home">Velora <span>Fine Dining</span></a>
+            <p>An intimate restaurant dedicated to the art of Indian flavour since 2008.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com" target="_blank" class="social-link social-link--instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+                <span class="social-link-name">Instagram</span>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="social-link social-link--twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+                <span class="social-link-name">Twitter</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" class="social-link social-link--facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span class="social-link-name">Facebook</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col"><h4>Navigate</h4><ul><li><a href="#" data-page="home">Home</a></li><li><a href="#" data-page="shop">Menu</a></li><li><a href="#" data-page="about">About</a></li><li><a href="#" data-page="contact">Contact</a></li></ul></div>
+          <div class="footer-col"><h4>Hours</h4><ul><li><a href="#">Mon–Thu: 12–10pm</a></li><li><a href="#">Fri–Sat: 12–11pm</a></li><li><a href="#">Sunday: 12–9pm</a></li></ul></div>
+          <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">14 Vittal Mallya Road, Bengaluru</a></li><li><a href="#">+91 80 4112 0958</a></li><li><a href="#">hello@veloradining.com</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 Velora Restaurant. All rights reserved.</p></div>
+      </div>
+    </footer>
+
+  </div><!-- /contact -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       CART SIDEBAR
+  ══════════════════════════════════════════════════════════ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Order</h2>
+      <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-subtotal"><span>GST (5%)</span><span id="cartTax">₹0</span></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="checkout-btn" onclick="openOrderModal()"><i class="fas fa-concierge-bell"></i> &nbsp; Place Order</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       ORDER MODAL
+  ══════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Complete Your Order</h2>
+        <button class="cart-close" onclick="closeOrderModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div id="orderSummaryItems"></div>
+          <div class="order-total-row">
+            <span>Total (incl. GST)</span>
+            <span id="orderTotal">₹0</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div id="orderFormInner">
+          <form id="orderForm" novalidate onsubmit="submitOrder(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Last name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="Email for confirmation" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label>Order Type</label>
+              <select required>
+                <option value="">Select...</option>
+                <option>Dine In (reserve table)</option>
+                <option>Takeaway Collection</option>
+                <option>Delivery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Special Instructions</label>
+              <textarea rows="3" placeholder="Allergies, dietary needs, occasion..."></textarea>
+            </div>
+            <div class="modal-footer" style="padding:0">
+              <button type="submit" class="btn-primary" style="flex:1"><span><i class="fas fa-check"></i> &nbsp; Confirm Order</span></button>
+              <button type="button" class="btn-outline" onclick="closeOrderModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Success -->
+        <div class="success-message" id="successMsg">
+          <div class="success-icon"><i class="fas fa-check"></i></div>
+          <h3>Order Confirmed!</h3>
+          <p style="color:var(--text-muted)">Thank you! We'll have your table and dishes ready. A confirmation has been sent to your email.</p>
+          <br>
+          <button class="btn-primary" onclick="closeOrderModal()"><span>Continue Browsing</span></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
